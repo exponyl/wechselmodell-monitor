@@ -16,6 +16,12 @@ for (const item of catalog.sources || []) {
     fail(`${item.id}: Kategorie oder Art passt nicht`);
   }
   if ("excerpt" in item || "kritisch" in item) fail(`${item.id}: Auszug oder Etikett im Datenbestand`);
+  if (item.category === "gericht") {
+    for (const key of ["court", "aktenzeichen", "date", "summary"]) {
+      if (!item[key]) fail(`${item.id}: Gerichtsangabe ${key} fehlt`);
+    }
+    if (/\.{3,}/.test(item.summary || "")) fail(`${item.id}: Kurzinhalt enthält ausgelassene Namen`);
+  }
   let key;
   try { key = normalizeUrl(item.url); } catch { fail(`${item.id}: Adresse ungültig`); continue; }
   if (seen.has(key)) fail(`Doppelt: ${item.url}`);

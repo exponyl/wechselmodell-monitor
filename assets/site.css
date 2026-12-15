@@ -259,6 +259,8 @@ html[data-theme="dunkel"] .kind { color: var(--accent); }
 
 .card h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
 
+.summary { margin: 0.35rem 0; }
+
 .meta, .check {
   margin: 0.2rem 0;
   color: var(--muted);

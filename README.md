@@ -1,5 +1,7 @@
 # Wechselmodell-Monitor
 
+Live: https://exponyl.github.io/wechselmodell-monitor/
+
 Dokumentation öffentlich zugänglicher Quellen zum Wechselmodell (Doppelresidenz). Die Aufnahme einer Quelle ist keine Bewertung der Quelle, ihres Herausgebers oder ihrer Autoren.
 
 Die Seite bietet keine Rechtsberatung. Sie setzt keine Cookies, lädt keine Schriftarten und keine Skripte von anderen Servern und enthält kein Tracking.
@@ -13,7 +15,7 @@ Die Seite bietet keine Rechtsberatung. Sie setzt keine Cookies, lädt keine Schr
 
 ## Daten
 
-`data/sources.json` ist die pflegbare Liste. Jeder Eintrag hat Titel, Domain, Link, Art und das Datum der Prüfung. Es gibt keine Textauszüge und keine Bewertungsetiketten.
+`data/sources.json` ist die pflegbare Liste. Jeder Eintrag hat Titel, Domain, Link, Art und das Datum der Prüfung. Gerichtsentscheidungen haben zusätzlich Gericht, Datum, Aktenzeichen und einen kurzen neutralen Inhalt. Es gibt keine wörtlichen Textauszüge und keine Bewertungsetiketten.
 
 `data/review-queue.json` enthält nur Vorschläge. Sie erscheinen auf der Seite getrennt und werden nicht von selbst veröffentlicht.
 

@@ -664,3 +664,16 @@ Diese Adressen standen in `bekannte_urls.json`, nicht im geprüften Verzeichnis.
 - https://www.paypal.com/pool/99YJipjYpZ?sr=wccr — Nicht in das redaktionell geprüfte Verzeichnis übernommen (Dublette, Themenferne oder nicht belegte Beschreibung). Zusätzlich: nie redaktionell freigegeben.
 - https://www.familienrecht-zempel.de/wechselmodell.htm — Nicht in das redaktionell geprüfte Verzeichnis übernommen (Dublette, Themenferne oder nicht belegte Beschreibung). Zusätzlich: nie redaktionell freigegeben.
 - https://www.deutschlandfunk.de/geteilte-elternverantwortung-zwischen-wechsel-und-100.html — Nicht in das redaktionell geprüfte Verzeichnis übernommen (Dublette, Themenferne oder nicht belegte Beschreibung). Zusätzlich: nie redaktionell freigegeben.
+
+## Nachprüfung der Gerichtsentscheidungen am 15.12.2026
+
+- https://openjur.de/u/2254102.html
+  - Grund: Volltext nicht lesbar (Prüfungssperre bzw. Fehler 403). Gericht, Datum und Aktenzeichen waren der Quelle nicht zu entnehmen.
+- https://openjur.de/u/2397372.html
+  - Grund: Volltext nicht lesbar (Prüfungssperre). Gericht, Datum und Aktenzeichen waren der Quelle nicht zu entnehmen.
+- https://openjur.de/u/2528632.html
+  - Grund: Volltext nicht lesbar (Prüfungssperre). Gericht, Datum und Aktenzeichen waren der Quelle nicht zu entnehmen.
+- https://openjur.de/u/2532204.html
+  - Grund: Volltext nicht lesbar (Prüfungssperre). Gericht, Datum und Aktenzeichen waren der Quelle nicht zu entnehmen.
+- https://openjur.de/u/2534054.html
+  - Grund: Entscheidung des OLG Düsseldorf vom 27.8.2025, 5 UF 86/24, über Kindesunterhalt. Das Wechselmodell kommt nur als Erwähnung eines anderen Verfahrens vor.
