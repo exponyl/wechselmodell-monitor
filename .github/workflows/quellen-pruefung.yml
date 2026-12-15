@@ -11,15 +11,18 @@ concurrency:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
-  vorschlaege:
+  uebernehmen:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      WM_NO_MODEL: "1"
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Node.js einrichten
         uses: actions/setup-node@v4
@@ -29,27 +32,19 @@ jobs:
       - name: Abhängigkeiten
         run: |
           npm install
-          npm install --no-save @huggingface/transformers || echo "Modellpaket nicht verfügbar. Es bleiben die festen Regeln."
+          npm install --no-save @huggingface/transformers || echo "Modellpaket nicht verfügbar. Es bleiben die Regeln."
 
-      - name: Öffentliche Quellen suchen und einordnen
-        id: run
-        run: |
-          node scripts/quellen-vorschlag.mjs | tee "$RUNNER_TEMP/vorschlaege.txt"
-          count=$(grep -E '^PROPOSED=' "$RUNNER_TEMP/vorschlaege.txt" | tail -n 1 | cut -d= -f2)
-          echo "count=${count:-0}" >> "$GITHUB_OUTPUT"
+      - name: Quellen prüfen und übernehmen
+        run: node scripts/quellen-uebernehmen.mjs
 
-      - name: Pull Request mit der Prüfliste
-        if: steps.run.outputs.count != '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Auf main veröffentlichen
         run: |
           git config user.name "Wechselmodell-Monitor"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -B automation/quellen-vorschlag
-          git add data/review-queue.json data/ai-status.json
-          git commit -m "Quellen: Vorschläge zur redaktionellen Prüfung"
-          git push --force-with-lease origin automation/quellen-vorschlag
-          gh pr create --base main --head automation/quellen-vorschlag \
-            --title "Quellen: Vorschläge zur Prüfung" \
-            --body-file scripts/pr-body.md \
-            || echo "Ein Pull Request für diesen Branch besteht bereits und wurde aktualisiert."
+          git add data/sources.json data/removed.md data/lauf-log.md data/link-status.json data/ai-status.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderung am Verzeichnis"
+            exit 0
+          fi
+          git commit -m "Quellen: automatische Ergänzung"
+          git push origin HEAD:main

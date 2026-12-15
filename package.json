@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test scripts/*.test.mjs && node scripts/check-data.mjs",
     "vorschlaege": "node scripts/quellen-vorschlag.mjs",
+    "uebernehmen": "node scripts/quellen-uebernehmen.mjs",
     "freigeben": "node scripts/freigeben.mjs",
     "pruefen": "node scripts/check-data.mjs"
   },
