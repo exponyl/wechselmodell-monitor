@@ -163,8 +163,8 @@ export async function run({ dryRun = false } = {}) {
       rejected.push({ url: candidate.url, reason: `Kein Erfolgscode (Status ${page.status}).` });
       continue;
     }
-    if (/sind sie ein mensch|maintenance mode|enable javascript to proceed/i.test(page.text) && page.text.length < 900) {
-      rejected.push({ url: candidate.url, reason: "Inhalt nicht prüfbar (Sperrseite oder Wartung)." });
+    if (/sind sie ein mensch|maintenance mode|enable javascript to proceed|cookies_not_supported/i.test(`${page.text} ${page.url}`) && (page.text.length < 900 || /cookies_not_supported/.test(page.url || ""))) {
+      rejected.push({ url: candidate.url, reason: "Inhalt nicht prüfbar (Sperrseite, Wartung oder Cookie-Wand)." });
       continue;
     }
     const title = cleanTitle(page.title || candidate.title);
@@ -221,7 +221,7 @@ export async function run({ dryRun = false } = {}) {
       continue;
     }
     const entry = {
-      id: nextSourceId(catalog.sources, added.length),
+      id: nextSourceId(catalog.sources, 0),
       title: finalTitle,
       url: page.url || candidate.url,
       originalUrl: null,
