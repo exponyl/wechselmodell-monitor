@@ -1,96 +1,69 @@
-<h1>Wechselmodell-Monitor</h1>
+# Wechselmodell-Monitor
 
-<p><strong>Open-Source-Plattform zur Dokumentation und Analyse fragwürdiger Beratungspraktiken im deutschen Familienrecht</strong></p>
+Dokumentation öffentlich zugänglicher Quellen zum Wechselmodell (Doppelresidenz). Die Aufnahme einer Quelle ist keine Bewertung der Quelle, ihres Herausgebers oder ihrer Autoren.
 
-<p>Der <strong>Wechselmodell-Monitor</strong> ist ein gemeinnütziges, transparentes Forschungs- und Dokumentationsprojekt. Es archiviert und analysiert öffentlich zugängliche Inhalte von Anwältinnen, Beratungsstellen und frauenrechtlichen Organisationen, die Strategien verbreiten, mit denen das paritätische Wechselmodell aktiv verhindert oder erschwert werden soll – häufig durch bewusste Konflikteskalation, räumliche Trennung der Eltern oder den gezielten Einsatz fragwürdiger bzw. falscher Vorwürfe (z. B. „Häusliche Gewalt“, „Kindeswohlgefährdung“).</p>
+Die Seite bietet keine Rechtsberatung. Sie setzt keine Cookies, lädt keine Schriftarten und keine Skripte von anderen Servern und enthält kein Tracking.
 
-<p>Solche Beratungen stehen in vielen Fällen im Widerspruch zu geltendem Recht, insbesondere:</p>
-<ul>
-    <li>Verbot der Behinderung des Umgangsrechts (§ 1684 Abs. 4 BGB)</li>
-    <li>Kindeswohl als oberste Richtschnur (§ 1666 BGB)</li>
-    <li>Strafbarkeit falscher Verdächtigungen (§ 164 StGB), Verleumdung (§ 187 StGB), Betrug (§ 263 StGB) und Kindesentführung (§ 235 StGB)</li>
-    <li><strong>BGH-Rechtsprechung zur Durchsetzbarkeit des Wechselmodells bei vorhandener Kommunikationsfähigkeit (u. a. Beschluss vom 01.02.2017 – XII ZB 601/15)</strong></li>
-</ul>
+## Seiten
 
-<h2>BGH-Urteile zum Wechselmodell: Rechtliche Grundlage und Durchsetzbarkeit</h2>
-<p>Der Bundesgerichtshof (BGH) hat in mehreren wegweisenden Entscheidungen klargestellt, dass das paritätische Wechselmodell – also die etwa hälftige Betreuung durch beide Eltern – grundsätzlich durchsetzbar ist, auch gegen den Willen eines Elternteils. Dies gilt, wenn die geteilte Betreuung dem Kindeswohl am besten entspricht und Voraussetzungen wie räumliche Nähe der Haushalte, geeignete Rahmenbedingungen sowie Kooperations- und Kommunikationsfähigkeit der Eltern erfüllt sind. Das Gesetz schließt keine Beschränkung des Umgangsrechts aus, die zu hälftigen Betreuungsanteilen führen würde; es orientiert sich zwar am Residenzmodell, legt aber kein Leitbild fest, das andere Modelle ausschließt.</p>
+- `index.html` – Einleitung, rechtlicher Rahmen, archivierter Fachbeitrag, durchsuchbares Verzeichnis
+- `quellen-seite-2.html` – Gerichtsentscheidungen
+- `wechselmodell.html` – Studienüberblick in der geprüften, zurückhaltenden Fassung
+- `impressum.html` und `datenschutz.html` – Angaben der Exponyl GmbH. Die E-Mail wird erst im Browser zusammengesetzt.
 
-<p><strong>Wichtige BGH-Entscheidungen im Überblick:</strong></p>
-<table style="border-collapse: collapse; width: 100%; border: 1px solid #ddd;">
-    <thead>
-        <tr style="background-color: #f2f2f2;">
-            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Datum & Aktenzeichen</th>
-            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Kerninhalt</th>
-            <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Relevanz für das Projekt</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td style="border: 1px solid #ddd; padding: 8px;">01.02.2017 – XII ZB 601/15</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Familiengericht kann Wechselmodell als Umgangsregelung anordnen, auch gegen Willen eines Elternteils, wenn Kindeswohl am besten gewahrt.</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Grundlage für Durchsetzbarkeit; Eskalationsstrategien in Beratungen unterlaufen dies und können als Behinderung gelten (§ 1684 BGB).</td>
-        </tr>
-        <tr>
-            <td style="border: 1px solid #ddd; padding: 8px;">11.01.2017 – XII ZB 565/15</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Bei Wechselmodell bleibt Kindesunterhalt trotz gleicher Betreuung fällig, wenn Einkommen unterschiedlich; beide Eltern haften für Barunterhalt.</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Unterstreicht finanzielle Gleichberechtigung; falsche Vorwürfe zur Unterhaltsumgehung sind strafbar (§ 263 StGB).</td>
-        </tr>
-        <tr>
-            <td style="border: 1px solid #ddd; padding: 8px;">27.11.2019 – XII ZB 512/18</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Wechselmodell kann bestehende Sorgerechtsregelungen überlagern; Kooperationsfähigkeit entscheidend.</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Konfliktverhinderung priorisiert; dokumentierte Eskalationstaktiken widersprechen dem Kindeswohl (§ 1666 BGB).</td>
-        </tr>
-        <tr>
-            <td style="border: 1px solid #ddd; padding: 8px;">10.04.2024 – XII ZB 459/23</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Vereinfachte Geltendmachung von Unterhaltsansprüchen beim Wechselmodell; beide Eltern vertretungsberechtigt, keine Ergänzungspfleger notwendig.</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Prozessökonomische Regelung; schützt vor Missbrauch durch einseitige Vertretung.</td>
-        </tr>
-        <tr>
-            <td style="border: 1px solid #ddd; padding: 8px;">19.01.2022 – XII ZA 12/21</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Abänderung des Wechselmodells im Umgangsverfahren möglich; zweistufige Kindeswohlprüfung.</td>
-            <td style="border: 1px solid #ddd; padding: 8px;">Flexibilität bei Veränderungen; Beratungen, die Kooperation sabotieren, können zu Sorgerechtsentzug führen.</td>
-        </tr>
-    </tbody>
-</table>
+## Daten
 
-<p>Die BGH-Rechtsprechung betont einhellig das Kindeswohl als Maßstab und fordert eine Anhörung des Kindes (je älter, desto relevanter). Konflikthöhe schließt das Modell aus, unterstreicht aber die Notwendigkeit kooperativer Elternschaft – im Gegensatz zu den archivierten Strategien, die Konflikte schüren.</p>
+`data/sources.json` ist die pflegbare Liste. Jeder Eintrag hat Titel, Domain, Link, Art und das Datum der Prüfung. Es gibt keine Textauszüge und keine Bewertungsetiketten.
 
-<h2>Zweck des Projekts</h2>
-<ul>
-    <li><strong>Transparenz schaffen</strong> über Beratungspraktiken, die das Kindeswohl und die elterliche Gleichberechtigung untergraben</li>
-    <li><strong>Betroffenen (insbesondere Vätern)</strong> helfen, solche Muster frühzeitig zu erkennen und gerichtlich zu kontern</li>
-    <li><strong>Öffentlich zugängliche Quellen dauerhaft sichern</strong> (via Internet Archive / Wayback Machine), bevor Inhalte gelöscht oder geändert werden</li>
-    <li><strong>Wissenschaft und Justiz</strong> mit einer strukturierten, durchsuchbaren Datenbasis unterstützen</li>
-</ul>
+`data/review-queue.json` enthält nur Vorschläge. Sie erscheinen auf der Seite getrennt und werden nicht von selbst veröffentlicht.
 
-<h2>Funktionen (aktuell)</h2>
-<ul>
-    <li>Automatisierte Suche nach kritischen Keywords („Wechselmodell verhindern“, „Umgang sabotieren“, „falsche Gewaltvorwürfe“ etc.)</li>
-    <li>Archivierung der Fundstellen im Internet Archive</li>
-    <li>Durchsuchbare Datenbank mit Kurzbeschreibung, Risikoeinschätzung und Archiv-Link</li>
-    <li>Neutrale, faktenbasierte Darstellung ohne persönliche Diffamierung</li>
-</ul>
+`data/removed.md` nennt, was aus dem alten Verzeichnis und aus dem Suchgedächtnis nicht übernommen wurde, und warum.
 
-<h2>Geplante Erweiterung (KI-Modul)</h2>
-<p>Sobald genügend annotierte Daten vorliegen, wird ein KI-basiertes Analysesystem (PyTorch-basiert) integriert, das:</p>
-<ul>
-    <li>automatisch Muster in Beratungstexten erkennt</li>
-    <li>potenziell rechtswidrige oder kindeswohlgefährdende Empfehlungen markiert</li>
-    <li>Gerichten und Gutachtern als Hilfsmittel zur Verfügung gestellt werden kann</li>
-</ul>
-<p>Das Training erfolgt ausschließlich auf öffentlichen Gerichtsurteilen und archivierten Webinhalten unter strikter Beachtung der DSGVO.</p>
+`bekannte_urls.json` ist das Gedächtnis der früheren Suche. Neue Läufe schlagen diese Adressen nicht noch einmal vor.
 
-<h2>Rechtlicher Hinweis & Haftungsausschluss</h2>
-<p>Dieses Projekt dokumentiert ausschließlich <strong>öffentlich zugängliche Inhalte</strong> zu Forschungszwecken. Es werden keine eigenen Rechtsberatungen erteilt und keine der dokumentierten Strategien befürwortet oder empfohlen – im Gegenteil: Deren Umsetzung ist in den meisten Fällen <strong>strafbar</strong> und verstößt massiv gegen das Kindeswohl.</p>
+## Prüflauf
 
-<p>Die Darstellung erfolgt neutral und faktenbasiert im Rahmen der Meinungsfreiheit (Art. 5 GG). Für individuelle rechtliche Beratung wenden Sie sich bitte an einen qualifizierten Fachanwalt für Familienrecht.</p>
+GitHub Models ist seit dem 30. Juli 2026 abgeschaltet. Ein Aufruf mit `GITHUB_TOKEN` gegen `models.github.ai` funktioniert nicht mehr. Die Copilot-Befehlszeile in Actions wäre ein bezahlter Verbrauch von Copilot-Guthaben und wird hier nicht verwendet. Es liegt kein API-Schlüssel im Browser und keiner im Repository.
 
-<p>Bei Verdacht auf Straftaten (falsche Verdächtigung, Betrug etc.) empfiehlt sich die umgehende Strafanzeige bei Polizei oder Staatsanwaltschaft.</p>
+Stattdessen sucht ein geplanter Lauf öffentlich im Web (DuckDuckGo, ohne Schlüssel), lädt die Seite, prüft bei einem Ausfall das Internet Archive und ordnet nur dann ein, wenn der Text zum Wechselmodell, zur Doppelresidenz, zu Entfremdung oder zu einem dokumentierten Fall gehört. Foren, soziale Netzwerke, Werbung und erkennbare Themenferne fallen weg. Die Art stammt aus einer festen Liste (Parlament, Medien, Fachliteratur, Verband, Blog, Rechtsinformation, Gerichtsentscheidung). Wenn das Paket `@huggingface/transformers` geladen werden kann, verfeinert das lokale Modell `Xenova/multilingual-e5-small` nur diese Art. Sonst bleiben die Regeln. Das Ergebnis ist ein Pull Request mit der Prüfliste, nicht eine Änderung an `index.html`.
 
-<hr>
+### Manuell
 
-<p><strong>Links:</strong><br>
-GitHub-Repository: <a href="https://github.com/exponyl/wechselmodell-monitor">https://github.com/exponyl/wechselmodell-monitor</a><br>
-Live-Seite & Datenbank: <a href="https://exponyl.github.io/wechselmodell-monitor/">https://exponyl.github.io/wechselmodell-monitor/</a></p>
+Nur anzeigen, ohne Dateien zu schreiben und ohne Modelldownload:
 
-<p><em>Ein Projekt für mehr Transparenz und Kindeswohl im deutschen Familienrecht.</em></p>
+```bash
+npm run vorschlaege -- --dry-run --no-model
+```
+
+Vorschläge in `data/review-queue.json` schreiben (weiterhin ohne Commit und ohne die Seite zu überschreiben):
+
+```bash
+npm run vorschlaege -- --no-model
+```
+
+Ohne `--no-model` versucht der Lauf das lokale Modell. Dafür einmal `npm install --no-save @huggingface/transformers`. Der erste Lauf lädt das Modell von Hugging Face.
+
+Einen Vorschlag ins Verzeichnis übernehmen:
+
+```bash
+npm run freigeben -- --id=v-20261215-1
+npm test
+```
+
+Danach die geänderten Datendateien selbst committen. `freigeben` setzt keine Bewertung und kopiert keinen Rohtext.
+
+In GitHub: Actions öffnen, „Quellenprüfung“ wählen, „Run workflow“. Der Lauf braucht, dass Actions für das Repository erlaubt sind. Die Berechtigung steht in der Workflow-Datei (`contents: write`, `pull-requests: write`). Ein Merge erfolgt nicht automatisch.
+
+### Zeitplan
+
+Montags um 06:00 UTC, zusätzlich jederzeit von Hand. Der frühere tägliche Lauf, der `index.html` überschrieben und Etiketten vergeben hat, ist entfernt. `npm run update` gibt es nicht mehr. `update-search.js` und `extra-search.js` beenden sich mit einem Fehler.
+
+## Tests
+
+```bash
+npm test
+```
+
+## Historie
+
+Die alte Fassung, einschließlich des entfernten PDF, bleibt in der Git-Historie öffentlich lesbar. Diese Änderung schreibt die Historie nicht um.

@@ -1,16 +1,14 @@
 {
   "name": "wechselmodell-monitor",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Automatischer Monitor für rechtswidrige Beratung zur Verhinderung des Wechselmodells",
+  "description": "Dokumentation öffentlich zugänglicher Quellen zum Wechselmodell",
   "scripts": {
-    "update": "node update-search.js",
-    "extra": "node extra-search.js"
-  },
-  "dependencies": {
-    "axios": "^1.7.7",
-    "jsdom": "^25.0.1"
+    "test": "node --test scripts/relevance.test.mjs && node scripts/check-data.mjs",
+    "vorschlaege": "node scripts/quellen-vorschlag.mjs",
+    "freigeben": "node scripts/freigeben.mjs",
+    "pruefen": "node scripts/check-data.mjs"
   },
   "engines": {
     "node": ">=20"
