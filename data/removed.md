@@ -677,3 +677,8 @@ Diese Adressen standen in `bekannte_urls.json`, nicht im geprüften Verzeichnis.
   - Grund: Volltext nicht lesbar (Prüfungssperre). Gericht, Datum und Aktenzeichen waren der Quelle nicht zu entnehmen.
 - https://openjur.de/u/2534054.html
   - Grund: Entscheidung des OLG Düsseldorf vom 27.8.2025, 5 UF 86/24, über Kindesunterhalt. Das Wechselmodell kommt nur als Erwähnung eines anderen Verfahrens vor.
+
+## Automatisch entfernt am 2026-12-15, Nachprüfung
+
+- https://link.springer.com/chapter/10.1007/978-3-658-27210-4_1?error=cookies_not_supported&code=34bd9c25-ede2-4fcc-acd4-e519f79c5f3b
+  - Grund: Die Adresse ist eine Cookie-Wand (cookies_not_supported), kein lesbarer Fachtext.
