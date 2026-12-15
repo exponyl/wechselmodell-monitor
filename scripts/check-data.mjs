@@ -48,12 +48,16 @@ for (const name of [...htmlFiles, "README.md", "assets/site.js", "assets/site.cs
 }
 
 const impressum = fs.readFileSync(path.join(root, "impressum.html"), "utf8");
-if (!impressum.includes("Betreiber setzt ein")) fail("Impressum ohne Platzhalter");
-if (!/Platzhalter/.test(impressum)) fail("Impressum nicht als Platzhalter gekennzeichnet");
-
 const datenschutz = fs.readFileSync(path.join(root, "datenschutz.html"), "utf8");
-if (!datenschutz.includes("[HOSTING-ANBIETER MIT ANSCHRIFT – Betreiber setzt ein]")) {
-  fail("Datenschutz nennt einen erfundenen Hoster oder den Platzhalter fehlt");
+for (const [name, text] of [["impressum.html", impressum], ["datenschutz.html", datenschutz]]) {
+  if (text.includes("Betreiber setzt ein") || text.includes("Platzhalter")) fail(`${name} enthält noch einen Platzhalter`);
+  if (text.includes("info@exponyl.shop")) fail(`${name} enthält die E-Mail im Klartext`);
+}
+for (const needle of ["Exponyl GmbH", "Jens Noack", "Geibelstr. 13", "85055 Ingolstadt", "HRB 3252", "DE 813548219", "Amtsgericht Ingolstadt", "+49 841 1380150"]) {
+  if (!impressum.includes(needle)) fail(`Impressum ohne ${needle}`);
+}
+for (const needle of ["Exponyl GmbH", "GitHub Inc.", "88 Colin P. Kelly Jr. St", "Bayerisches Landesamt für Datenschutzaufsicht", "Promenade 18", "91522 Ansbach"]) {
+  if (!datenschutz.includes(needle)) fail(`Datenschutz ohne ${needle}`);
 }
 
 if (fs.existsSync(path.join(root, ".github/workflows/update.yml"))) {

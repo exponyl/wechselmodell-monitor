@@ -9,7 +9,7 @@ Die Seite bietet keine Rechtsberatung. Sie setzt keine Cookies, lädt keine Schr
 - `index.html` – Einleitung, rechtlicher Rahmen, archivierter Fachbeitrag, durchsuchbares Verzeichnis
 - `quellen-seite-2.html` – Gerichtsentscheidungen
 - `wechselmodell.html` – Studienüberblick in der geprüften, zurückhaltenden Fassung
-- `impressum.html` und `datenschutz.html` – Platzhalter. Namen, Anschrift, E-Mail, Hoster und Aufsichtsbehörde sind nicht eingesetzt.
+- `impressum.html` und `datenschutz.html` – Angaben der Exponyl GmbH. Die E-Mail wird erst im Browser zusammengesetzt.
 
 ## Daten
 
