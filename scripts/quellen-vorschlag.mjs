@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { assessSource, normalizeUrl, KIND } from "./relevance.mjs";
+import { describeCourtDecision } from "./court.mjs";
 import { refineCategory } from "./model.mjs";
 
 const ROOT = process.cwd();
@@ -175,7 +176,17 @@ export async function propose({ dryRun = false, fixture = null } = {}) {
       archiveUrl,
     });
     if (!decision.keep) continue;
-    const refined = await refineCategory(`${decision.title}. ${page.text.slice(0, 1200)}`);
+    const court = /openjur\.de|bundesgerichtshof|bundesverfassungsgericht/.test(`${decision.domain} ${item.url}`)
+      || decision.category === "gericht"
+      ? describeCourtDecision(`${page.title || ""} ${page.text || ""}`)
+      : null;
+    if (court && !court.relevant) continue;
+    if (court?.relevant) {
+      decision.category = "gericht";
+      decision.kind = KIND.gericht;
+      decision.title = court.title;
+    }
+    const refined = court?.relevant ? null : await refineCategory(`${decision.title}. ${page.text.slice(0, 1200)}`);
     if (refined?.category && !refined.error) {
       decision.category = refined.category;
       decision.kind = KIND[refined.category];
@@ -189,7 +200,11 @@ export async function propose({ dryRun = false, fixture = null } = {}) {
       domain: decision.domain,
       category: decision.category,
       kind: decision.kind,
-      dateLabel: "nicht angegeben",
+      date: court?.date || null,
+      dateLabel: court?.dateLabel || "nicht angegeben",
+      court: court?.court || null,
+      aktenzeichen: court?.aktenzeichen || null,
+      summary: court?.summary || null,
       aiAssisted: true,
       method: refined?.category && !refined.error ? "embeddings" : "regeln",
       model: modelName,

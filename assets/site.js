@@ -42,15 +42,17 @@ function safeUrl(url) {
 function card(item, proposal) {
   const href = safeUrl(item.url);
   const date = item.dateLabel && item.dateLabel !== "nicht angegeben" ? ` · ${esc(item.dateLabel)}` : "";
-  const fund = item.fundstelle ? ` · ${esc(item.fundstelle)}` : "";
+  const az = item.aktenzeichen ? ` · ${esc(item.aktenzeichen)}` : "";
   const note = item.linkNote ? `<p class="linknote">${esc(item.linkNote)}</p>` : "";
+  const summary = item.summary ? `<p class="summary">${esc(item.summary)}</p>` : "";
   const badge = proposal
     ? `<p class="check">Vorschlag, nicht freigegeben · ${esc(item.method === "embeddings" ? "Einordnung mit lokalem Sprachmodell" : "Einordnung mit festen Regeln")}${item.proposedAt ? ` · ${esc(item.proposedAt)}` : ""}</p>`
     : `<p class="check">${item.aiAssisted ? "KI-unterstützt, redaktionell freigegeben" : "Redaktionell geprüft, ohne automatische Bewertung"} · ${esc(item.checkedAt || "")}</p>`;
-  return `<article class="card${proposal ? " proposal" : ""}" data-cat="${esc(item.category)}" data-search="${esc(`${item.title} ${item.domain} ${item.kind} ${item.dateLabel || ""}`.toLowerCase())}">
+  return `<article class="card${proposal ? " proposal" : ""}" data-cat="${esc(item.category)}" data-search="${esc(`${item.title} ${item.domain} ${item.kind} ${item.dateLabel || ""} ${item.aktenzeichen || ""} ${item.court || ""} ${item.summary || ""}`.toLowerCase())}">
     <p class="kind">${esc(item.kind || "")}</p>
     <h3>${esc(item.title)}</h3>
-    <p class="meta">${esc(item.domain || "")}${date}${fund}</p>
+    <p class="meta">${esc(item.domain || "")}${date}${az}</p>
+    ${summary}
     ${note}
     ${badge}
     ${href ? `<p><a class="quelle" href="${esc(href)}">Zur Quelle</a></p>` : ""}
@@ -63,7 +65,7 @@ function render() {
     if (only && item.category !== only) return false;
     if (active !== "alle" && item.category !== active) return false;
     if (!query) return true;
-    const hay = `${item.title} ${item.domain} ${item.kind} ${item.dateLabel || ""}`.toLowerCase();
+    const hay = `${item.title} ${item.domain} ${item.kind} ${item.dateLabel || ""} ${item.aktenzeichen || ""} ${item.summary || ""}`.toLowerCase();
     return hay.includes(query);
   });
   if (listEl) {

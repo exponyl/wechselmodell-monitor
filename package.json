@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Dokumentation öffentlich zugänglicher Quellen zum Wechselmodell",
   "scripts": {
-    "test": "node --test scripts/relevance.test.mjs && node scripts/check-data.mjs",
+    "test": "node --test scripts/*.test.mjs && node scripts/check-data.mjs",
     "vorschlaege": "node scripts/quellen-vorschlag.mjs",
     "freigeben": "node scripts/freigeben.mjs",
     "pruefen": "node scripts/check-data.mjs"
