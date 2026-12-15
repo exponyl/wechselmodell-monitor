@@ -1,0 +1,69 @@
+name: Quellenprüfung
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: quellen-pruefung
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  vorschlaege:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Abhängigkeiten
+        run: |
+          npm install
+          npm install --no-save @huggingface/transformers || echo "Modellpaket nicht verfügbar. Es bleiben die festen Regeln."
+
+      - name: Öffentliche Quellen suchen und einordnen
+        id: run
+        run: |
+          node scripts/quellen-vorschlag.mjs | tee "$RUNNER_TEMP/vorschlaege.txt"
+          count=$(grep -E '^PROPOSED=' "$RUNNER_TEMP/vorschlaege.txt" | tail -n 1 | cut -d= -f2)
+          echo "count=${count:-0}" >> "$GITHUB_OUTPUT"
+
+      - name: Pull Request mit der Prüfliste
+        if: steps.run.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Wechselmodell-Monitor"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B automation/quellen-vorschlag
+          git add data/review-queue.json data/ai-status.json
+          git commit -m "Quellen: Vorschläge zur redaktionellen Prüfung"
+          git push --force-with-lease origin automation/quellen-vorschlag
+          gh pr create --base main --head automation/quellen-vorschlag \
+            --title "Quellen: Vorschläge zur Prüfung" \
+            --body "$(cat <<'EOF'
+## Vorschläge, nicht veröffentlicht
+
+Dieser Lauf hat neue öffentliche Adressen in `data/review-queue.json` gestellt. Sie sind nicht Teil des Quellenverzeichnisses, tragen keine Bewertung und werden nicht von selbst nach `data/sources.json` übernommen.
+
+Freigabe lokal, nach Sichtprüfung:
+
+```bash
+npm run freigeben -- --id=v-...
+```
+
+Die Seite `index.html` wird von diesem Lauf nicht verändert.
+
+GitHub Models ist seit dem 30.07.2026 abgeschaltet. Die Einordnung nutzt feste Regeln und, falls das Paket geladen werden konnte, das lokale Modell `Xenova/multilingual-e5-small`. Es wird kein bezahlter Schlüssel und kein Geheimnis verwendet.
+EOF
+          )" || echo "Ein Pull Request für diesen Branch besteht bereits und wurde aktualisiert."
