@@ -80,7 +80,7 @@ export function parseSearchHtml(html) {
   return unique;
 }
 
-async function searchQuery(query) {
+export async function searchQuery(query) {
   const response = await fetch("https://html.duckduckgo.com/html/", {
     method: "POST",
     headers: {
@@ -95,7 +95,7 @@ async function searchQuery(query) {
   return parseSearchHtml(await response.text()).slice(0, 6);
 }
 
-async function fetchPage(url) {
+export async function fetchPage(url) {
   const response = await fetch(url, {
     redirect: "follow",
     headers: { "user-agent": "Mozilla/5.0 (compatible; Wechselmodell-Monitor/2; +https://github.com/exponyl/wechselmodell-monitor)", accept: "text/html,application/pdf" },
